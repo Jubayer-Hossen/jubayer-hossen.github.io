@@ -1,4 +1,6 @@
-# jubayerhossen.github.io
+# jubayer-hossen.github.io
+
+Live site: https://jubayer-hossen.github.io/
 
 Simple personal/static site repository containing the built site in the `docs/` folder.
 
