@@ -77,7 +77,7 @@ export const ZONES = [
     body: `
       <p>The fastest way to reach me is email.</p>
       <ul class="contact">
-        <li>Email: <a href="mailto:jubayerhossen.edu@gmail.com">jubayerhossen.edu@gmail.com</a></li>
+        <li>Email: <a href="mailto:mail.jubayerhossen@gmail.com">mail.jubayerhossen@gmail.com</a></li>
         <li>LinkedIn: <a href="https://www.linkedin.com/in/jubayer-hossen-7612881a6/" target="_blank" rel="noopener">jubayer-hossen</a></li>
         <li>GitHub: <a href="https://github.com/Jubayer-Hossen" target="_blank" rel="noopener">Jubayer-Hossen</a></li>
       </ul>
