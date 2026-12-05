@@ -33,6 +33,8 @@ main {
   image-rendering: pixelated; /* keep pixel art sharp when scaled up */
   image-rendering: crisp-edges;
   background: #2b2a33;
+  touch-action: manipulation; /* no double-tap zoom when tapping quickly */
+  -webkit-tap-highlight-color: transparent;
 }
 
 .credit {

@@ -2,7 +2,7 @@
 
 import { TILE, COLS, ROWS, FLOOR_TOP } from "./map.js";
 
-const SPEED = 64; // pixels per second
+export const SPEED = 64; // pixels per second
 const FRAMES = 6; // frames per animation in player.png
 // Order of directions in player.png: right, up, left, down
 const DIR_INDEX = { right: 0, up: 1, left: 2, down: 3 };
@@ -30,7 +30,7 @@ function overlaps(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-function blocked(x, y, solids) {
+export function blocked(x, y, solids) {
   const box = feetBox(x, y);
   // stay inside the floor area: walls above, borders on the sides and bottom
   if (box.x < TILE || box.x + box.w > (COLS - 1) * TILE) return true;
@@ -52,8 +52,8 @@ export function updatePlayer(p, dir, dt, solids) {
     if (!blocked(p.x + dx, p.y, solids)) p.x += dx;
     if (!blocked(p.x, p.y + dy, solids)) p.y += dy;
 
-    // face the direction you're pressing; horizontal wins on diagonals
-    if (dir.x !== 0) p.facing = dir.x > 0 ? "right" : "left";
+    // face the way you're mostly going; horizontal wins on exact diagonals
+    if (Math.abs(dir.x) >= Math.abs(dir.y)) p.facing = dir.x > 0 ? "right" : "left";
     else p.facing = dir.y > 0 ? "down" : "up";
   }
 

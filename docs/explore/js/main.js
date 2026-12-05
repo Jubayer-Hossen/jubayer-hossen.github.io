@@ -5,6 +5,7 @@ import { ZONES } from "./zones.js";
 import { bakeBackground, drawObject, objectPosition } from "./render.js";
 import { createPlayer, updatePlayer, drawPlayer } from "./player.js";
 import { getDirection, onAction } from "./input.js";
+import { buildWalkGrid, findPath, stepAlongPath } from "./pathfind.js";
 import { openPanel, isPanelOpen, setPrompt } from "./ui.js";
 
 const canvas = document.getElementById("game");
@@ -50,6 +51,8 @@ const solids = solidObjects.map((o) => {
   return { x: p.x + 1, y: p.y + p.h - BASE_HEIGHT, w: p.w - 2, h: BASE_HEIGHT };
 });
 
+const walkGrid = buildWalkGrid(solids);
+
 // ---- zones ----
 const bySprite = Object.fromEntries(OBJECTS.map((o) => [o.sprite, o]));
 
@@ -72,6 +75,19 @@ function zoneUnderPointer(x, y) {
   );
 }
 
+// A small diamond on the floor where you tapped.
+function drawMarker(m, time) {
+  const s = 3 + Math.round((Math.sin(time * 8) + 1) / 2); // pulses between 3 and 4 px
+  ctx.fillStyle = "rgba(255, 250, 240, 0.85)";
+  ctx.beginPath();
+  ctx.moveTo(m.x, m.y - s);
+  ctx.lineTo(m.x + s * 1.6, m.y);
+  ctx.lineTo(m.x, m.y + s);
+  ctx.lineTo(m.x - s * 1.6, m.y);
+  ctx.closePath();
+  ctx.fill();
+}
+
 // A small "!" bubble above the active object, drawn in the same pixel style.
 function drawBubble(zone, time) {
   const p = objectPosition(bySprite[zone.sprite]);
@@ -91,9 +107,32 @@ function drawBubble(zone, time) {
 const player = createPlayer(7, 9);
 let activeZone = null;
 
+// tap-to-walk state
+let route = null; // points still to walk through
+let routeZone = null; // zone to open when the route is finished
+let marker = null; // where you tapped, drawn on the floor
+
+function stopWalking() {
+  route = routeZone = marker = null;
+}
+
+function look(zone) {
+  stopWalking();
+  openPanel(zone);
+}
+
 onAction(() => {
-  if (activeZone && !isPanelOpen()) openPanel(activeZone);
+  if (activeZone && !isPanelOpen()) look(activeZone);
 });
+
+function walkTo(isGoal) {
+  const path = findPath(walkGrid, Math.floor(player.x / TILE), Math.floor(player.y / TILE), isGoal);
+  if (path && path.length) route = path; // an empty path means we're already there
+  return path;
+}
+
+const inZoneArea = (zone) => (c, r) =>
+  walkGrid[r][c] && zone.areas.some((a) => c >= a.col && c < a.col + a.w && r >= a.row && r < a.row + a.h);
 
 // mouse and touch: click an object to open its panel directly
 function toGameCoords(e) {
@@ -106,7 +145,29 @@ function toGameCoords(e) {
 canvas.addEventListener("click", (e) => {
   const { x, y } = toGameCoords(e);
   const zone = zoneUnderPointer(x, y);
-  if (zone) openPanel(zone);
+  stopWalking();
+
+  if (zone) {
+    // tapped an object: walk up to it, then open its panel
+    if (activeZone === zone) return look(zone);
+    const path = walkTo(inZoneArea(zone));
+    if (!path || !path.length) return look(zone); // already there, or can't get there
+    routeZone = zone;
+    marker = path[path.length - 1];
+    return;
+  }
+
+  // tapped the floor: walk there. If that spot is blocked or walled in,
+  // widen the search one ring at a time and go to the closest reachable tile.
+  const tc = Math.floor(x / TILE);
+  const tr = Math.floor(y / TILE);
+  for (let radius = 0; radius <= 3; radius++) {
+    const path = walkTo((c, r) => Math.abs(c - tc) <= radius && Math.abs(r - tr) <= radius);
+    if (path) {
+      if (path.length) marker = path[path.length - 1];
+      break;
+    }
+  }
 });
 canvas.addEventListener("mousemove", (e) => {
   const { x, y } = toGameCoords(e);
@@ -119,11 +180,24 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.05); // seconds; capped so a lag spike can't teleport you
   last = now;
 
-  updatePlayer(player, getDirection(), dt, solids);
+  let dir = getDirection();
+  if (dir.x || dir.y) {
+    stopWalking(); // the keyboard always wins over a tap route
+  } else if (route && route.length) {
+    dir = stepAlongPath(player, route, dt, solids);
+    if (route.length === 0) {
+      const zone = routeZone;
+      stopWalking();
+      if (zone) look(zone);
+    }
+  }
+
+  updatePlayer(player, dir, dt, solids);
   activeZone = zoneAt(player.x, player.y);
   setPrompt(activeZone);
 
   ctx.drawImage(background, 0, 0);
+  if (marker) drawMarker(marker, now / 1000);
 
   // Depth sorting: draw whatever is higher up on screen first.
   // An object's "depth" is its bottom edge; the player's is their feet.
@@ -142,4 +216,4 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // for automated checks in the browser console
-window.__game = { player, solids, get activeZone() { return activeZone; } };
+window.__game = { player, solids, walkGrid, get activeZone() { return activeZone; }, get route() { return route; } };

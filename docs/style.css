@@ -99,6 +99,8 @@ h1 {
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
+.play { margin: 20px 0 0; color: var(--ink-soft); max-width: 40ch; }
+
 .btn {
   display: inline-block;
   padding: 12px 20px;

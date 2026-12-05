@@ -7,7 +7,12 @@ const titleEl = document.getElementById("panel-title");
 const bodyEl = document.getElementById("panel-body");
 const promptEl = document.getElementById("prompt");
 
-const DEFAULT_PROMPT = "Walk up to things to find out about me, or click them.";
+// Phones and tablets get tap instructions instead of keyboard ones.
+const touch = window.matchMedia("(pointer: coarse)").matches;
+const DEFAULT_PROMPT = touch
+  ? "Tap the floor to walk. Tap things to find out about me."
+  : "Walk up to things to find out about me, or click them.";
+if (touch) document.getElementById("hint").textContent = "Tap to walk, tap things to look at them.";
 
 export function openPanel(zone) {
   titleEl.textContent = zone.title;
@@ -30,7 +35,11 @@ dialog.addEventListener("click", (e) => {
 
 let lastPrompt = null;
 export function setPrompt(zone) {
-  const text = zone ? `Press E to ${zone.prompt.toLowerCase()}` : DEFAULT_PROMPT;
+  let text = DEFAULT_PROMPT;
+  if (zone) {
+    const action = zone.prompt.toLowerCase();
+    text = touch ? `Tap it to ${action}` : `Press E to ${action}`;
+  }
   if (text !== lastPrompt) {
     // only touch the page when the text changes, not 60 times a second
     promptEl.textContent = text;
