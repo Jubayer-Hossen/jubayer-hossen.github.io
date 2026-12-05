@@ -20,6 +20,7 @@ export const FLOOR_TOP = 3; // first row you can walk on
 export const OBJECTS = [
   { sprite: "blackboard", col: 8, row: 2, layer: "wall" },
   { sprite: "world_map", col: 10, row: 2, layer: "wall" },
+  { sprite: "pinboard", col: 13, row: 1, layer: "wall" },
 
   { sprite: "rug", col: 7, row: 7, layer: "rug" },
 

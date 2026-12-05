@@ -41,3 +41,57 @@ main {
   color: #a9a6b3;
   font-size: 13px;
 }
+
+.prompt {
+  margin: 12px 0 0;
+  min-height: 1.4em;
+  text-align: center;
+  color: #e9e6df;
+}
+
+/* ---- info panel: styled like a game dialog box ---- */
+#panel {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 40px));
+  max-height: calc(100vh - 48px);
+  padding: 20px 24px 24px;
+  border: 4px solid #2b2a33;
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px #fffaf0, 0 0 0 7px #2b2a33;
+  background: #fffaf0;
+  color: #2b2a33;
+  line-height: 1.5;
+}
+#panel::backdrop { background: rgba(20, 18, 26, 0.6); }
+
+#panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  padding-right: 80px; /* room for the close button */
+}
+#panel a { color: #2350a8; }
+#panel ul { padding-left: 20px; margin: 0 0 12px; }
+#panel li { margin-bottom: 8px; }
+#panel p { margin: 0 0 12px; }
+#panel dl { margin: 0 0 12px; }
+#panel dt { font-weight: 700; }
+#panel dd { margin: 0 0 10px; }
+#panel ul.contact { list-style: none; padding: 0; }
+
+.panel-close { position: absolute; top: 16px; right: 16px; margin: 0; }
+.panel-close button,
+#panel .button {
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: 2px solid #2b2a33;
+  border-radius: 4px;
+  background: #fffaf0;
+  color: #2b2a33;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+#panel .button { background: #2350a8; border-color: #2350a8; color: #fff; }
+.panel-close button:hover { background: #2b2a33; color: #fffaf0; }
+#panel button:focus-visible, #panel a:focus-visible { outline: 2px solid #2350a8; outline-offset: 2px; }

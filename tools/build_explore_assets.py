@@ -60,6 +60,7 @@ OBJECTS = [
     ("bookshelf", "5_Classroom_and_Library_Singles/Classroom_and_library_Singles_43.png"),
     ("blackboard", "5_Classroom_and_Library_Singles/Classroom_and_library_Singles_36.png"),
     ("world_map", "5_Classroom_and_Library_Singles/Classroom_and_library_Singles_31.png"),
+    ("pinboard", "5_Classroom_and_Library_Singles/Classroom_and_library_Singles_33.png"),
     ("globe", "5_Classroom_and_Library_Singles/Classroom_and_library_Singles_34.png"),
     ("plant", "2_Living_Room_Singles/Living_Room_Singles_13.png"),
     ("plant_big", "2_Living_Room_Singles/Living_Room_Singles_16.png"),
