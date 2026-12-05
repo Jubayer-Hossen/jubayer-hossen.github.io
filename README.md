@@ -8,11 +8,10 @@ This repository hosts a small static website (HTML, CSS, JS) inside the `docs/` 
 
 ## What’s included
 
-- `docs/index.html` — main HTML file (site entry point)
+- `docs/index.html` — main portfolio page (site entry point)
 - `docs/style.css` — site styles
-- `docs/script.js` — client-side JavaScript
+- `docs/terminal/` — the earlier terminal-style version of the site
 - `LICENSE.txt` — repository license
-- `README.txt` — original README (kept for reference)
 
 ## How to preview locally
 
