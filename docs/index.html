@@ -1,25 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Jubayer Hossen | Terminal Portfolio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jubayer Hossen | Infotronic Systems Engineering student</title>
+  <meta name="description" content="Jubayer Hossen, Infotronic Systems Engineering student at Hochschule Rhein-Waal, looking for a Werkstudent role in software, embedded systems or IT security.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="terminal">
-    <div id="terminal-content">
-    <pre id="ascii-art">
-     ██╗██╗   ██╗██████╗  █████╗ ██╗   ██╗███████╗██████╗     ██╗  ██╗ ██████╗ ███████╗███████╗███████╗███╗   ██╗
-     ██║██║   ██║██╔══██╗██╔══██╗╚██╗ ██╔╝██╔════╝██╔══██╗    ██║  ██║██╔═══██╗██╔════╝██╔════╝██╔════╝████╗  ██║
-     ██║██║   ██║██████╔╝███████║ ╚████╔╝ █████╗  ██████╔╝    ███████║██║   ██║███████║███████║█████╗  ██╔██╗ ██║
-██   ██║██║   ██║██╔══██╗██╔══██║  ╚██║   ██╔══╝  ██╔══██╗    ██╔══██║██║   ██║╚════██║╚════██║██╔══╝  ██║╚██╗██║
-╚█████╔╝╚██████╔╝██████╔╝██║  ██║   ██║   ███████╗██║  ██║    ██║  ██║╚██████╔╝███████║███████╗███████╗██║ ╚████║
- ╚════╝  ╚═════╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝    ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚══════╝╚══════╝╚═╝  ╚═══╝
-    </pre>
-    <div id="welcome-message"></div>
-    </div>
-    </div>
-    <script src="script.js"></script>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="sheet-head">
+    <span>Jubayer Hossen</span>
+    <span>Datasheet, rev. December 2026</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-text">
+        <h1 id="name">Jubayer Hossen</h1>
+        <p class="lede">Infotronic Systems Engineering student at Hochschule Rhein-Waal. I build things where hardware meets software: line-following robots, computer-vision tools and web apps.</p>
+        <p class="status"><span class="led" aria-hidden="true"></span>Open to Werkstudent roles in software, embedded systems or IT security. Based in Duisburg.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="cv.pdf" download="Hossen-Jubayer-CV.pdf">Download CV (PDF)</a>
+          <a class="btn" href="mailto:jubayerhossen.edu@gmail.com">Email me</a>
+        </div>
+      </div>
+
+      <figure class="chip" aria-label="Chip diagram with links to each section and contact channel">
+        <svg viewBox="-96 40 752 320" role="img" aria-hidden="false">
+          <title>Pin diagram: each pin links to a section of this page or a contact channel</title>
+          <!-- left pins: sections -->
+          <a href="#projects" class="pin" style="--d:0">
+            <line x1="40" y1="110" x2="190" y2="110"/><rect class="pad" x="178" y="102" width="14" height="16"/>
+            <text x="34" y="116" text-anchor="end">PROJECTS</text><text class="num" x="204" y="115">1</text>
+          </a>
+          <a href="#skills" class="pin" style="--d:1">
+            <line x1="40" y1="170" x2="190" y2="170"/><rect class="pad" x="178" y="162" width="14" height="16"/>
+            <text x="34" y="176" text-anchor="end">SKILLS</text><text class="num" x="204" y="175">2</text>
+          </a>
+          <a href="#education" class="pin" style="--d:2">
+            <line x1="40" y1="230" x2="190" y2="230"/><rect class="pad" x="178" y="222" width="14" height="16"/>
+            <text x="34" y="236" text-anchor="end">EDUCATION</text><text class="num" x="204" y="235">3</text>
+          </a>
+          <a href="#contact" class="pin" style="--d:3">
+            <line x1="40" y1="290" x2="190" y2="290"/><rect class="pad" x="178" y="282" width="14" height="16"/>
+            <text x="34" y="296" text-anchor="end">CONTACT</text><text class="num" x="204" y="295">4</text>
+          </a>
+          <!-- right pins: channels -->
+          <a href="cv.pdf" download="Hossen-Jubayer-CV.pdf" class="pin" style="--d:4">
+            <line x1="370" y1="110" x2="520" y2="110"/><rect class="pad" x="368" y="102" width="14" height="16"/>
+            <text x="526" y="116">CV</text><text class="num" x="356" y="115" text-anchor="end">8</text>
+          </a>
+          <a href="mailto:jubayerhossen.edu@gmail.com" class="pin" style="--d:5">
+            <line x1="370" y1="170" x2="520" y2="170"/><rect class="pad" x="368" y="162" width="14" height="16"/>
+            <text x="526" y="176">EMAIL</text><text class="num" x="356" y="175" text-anchor="end">7</text>
+          </a>
+          <a href="https://github.com/Jubayer-Hossen" target="_blank" rel="noopener" class="pin" style="--d:6">
+            <line x1="370" y1="230" x2="520" y2="230"/><rect class="pad" x="368" y="222" width="14" height="16"/>
+            <text x="526" y="236">GITHUB</text><text class="num" x="356" y="235" text-anchor="end">6</text>
+          </a>
+          <a href="https://www.linkedin.com/in/jubayer-hossen-7612881a6/" target="_blank" rel="noopener" class="pin" style="--d:7">
+            <line x1="370" y1="290" x2="520" y2="290"/><rect class="pad" x="368" y="282" width="14" height="16"/>
+            <text x="526" y="296">LINKEDIN</text><text class="num" x="356" y="295" text-anchor="end">5</text>
+          </a>
+          <!-- package -->
+          <rect class="body" x="190" y="60" width="180" height="280" rx="6"/>
+          <circle class="notch" cx="212" cy="82" r="7"/>
+          <text class="part" x="280" y="196" text-anchor="middle">JH-ISE</text>
+          <text class="part-sub" x="280" y="222" text-anchor="middle">HSRW 2025</text>
+        </svg>
+        <figcaption>Every pin is a link.</figcaption>
+      </figure>
+    </section>
+
+    <section id="projects" class="block">
+      <h2>Projects</h2>
+      <p class="intro">Selected work. Code for all of these is on GitHub.</p>
+
+      <h3 class="group">Hardware</h3>
+      <ul class="rows">
+        <li class="row">
+          <div class="row-main">
+            <h4>Line-following robot</h4>
+            <p>Arduino Nano robot that tracks a line with five IR sensors and a PID controller, handling turns, intersections and line breaks.</p>
+          </div>
+          <p class="tech">C++, Arduino, PID control, L298N motor driver</p>
+          <p class="links"><a href="https://github.com/Jubayer-Hossen/Line-Following-Robot" target="_blank" rel="noopener">Code</a></p>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <h4>Soccer robot and CanSat</h4>
+            <p>Arduino-based course projects at Independent University, Bangladesh: a soccer robot and a CanSat, a soda-can-sized satellite.</p>
+          </div>
+          <p class="tech">Arduino, sensors, embedded C</p>
+          <p class="links"></p>
+        </li>
+      </ul>
+
+      <h3 class="group">Software</h3>
+      <ul class="rows">
+        <li class="row">
+          <div class="row-main">
+            <h4>Live subtitle translator</h4>
+            <p>Reads German subtitles off the screen with OCR and shows an English translation in a floating overlay, in real time.</p>
+          </div>
+          <p class="tech">Python, OpenCV, Tesseract OCR, Tkinter</p>
+          <p class="links"><a href="https://github.com/Jubayer-Hossen/live-sub-translate" target="_blank" rel="noopener">Code</a></p>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <h4>ASCII-CAM</h4>
+            <p>Turns a webcam feed or video file into live ASCII art in the terminal by mapping pixel brightness to characters.</p>
+          </div>
+          <p class="tech">Python, OpenCV, NumPy</p>
+          <p class="links"><a href="https://github.com/Jubayer-Hossen/ASCII-CAM" target="_blank" rel="noopener">Code</a></p>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <h4>Speed tracker</h4>
+            <p>Web app that measures your speed from GPS and records maximum and average speed, with a small REST API.</p>
+          </div>
+          <p class="tech">Python, Flask, SQLAlchemy, SQLite, JavaScript</p>
+          <p class="links"><a href="https://github.com/Jubayer-Hossen/speed_tracker" target="_blank" rel="noopener">Code</a> <a href="https://speed-tracker-1kd7.onrender.com" target="_blank" rel="noopener">Live demo</a></p>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <h4>Chess</h4>
+            <p>Chess desktop game with an object-oriented model of the board, pieces and moves.</p>
+          </div>
+          <p class="tech">Java, JavaFX, Maven</p>
+          <p class="links"><a href="https://github.com/Jubayer-Hossen/Chess" target="_blank" rel="noopener">Code</a></p>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <h4>Job recruiting agency</h4>
+            <p>Desktop application with separate dashboards for job seekers, company representatives, interviewers and admins.</p>
+          </div>
+          <p class="tech">Java, JavaFX, FXML</p>
+          <p class="links"><a href="https://github.com/Jubayer-Hossen/JobRecruitingAgency" target="_blank" rel="noopener">Code</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills" class="block">
+      <h2>Skills</h2>
+      <table class="spec">
+        <tbody>
+          <tr><th scope="row">Languages</th><td>Python, C, C++, Java, JavaScript, PHP, SQL</td></tr>
+          <tr><th scope="row">Embedded</th><td>Arduino, sensors and motor drivers, PID control</td></tr>
+          <tr><th scope="row">Frameworks</th><td>Flask, JavaFX, OpenCV</td></tr>
+          <tr><th scope="row">Web</th><td>HTML, CSS, JavaScript</td></tr>
+          <tr><th scope="row">Data</th><td>MySQL, SQLite</td></tr>
+          <tr><th scope="row">Tools</th><td>Git, Linux (daily driver: Arch with Hyprland), Maven</td></tr>
+          <tr><th scope="row">Spoken</th><td>Bengali (C2), English (C1), German (A1)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="education" class="block">
+      <h2>Education</h2>
+      <ul class="rows">
+        <li class="row edu">
+          <p class="when">2025 to present</p>
+          <div class="row-main">
+            <h4>B.Sc. Infotronic Systems Engineering</h4>
+            <p>Hochschule Rhein-Waal (Rhine-Waal University of Applied Sciences), Germany</p>
+          </div>
+        </li>
+        <li class="row edu">
+          <p class="when">2023 to 2025</p>
+          <div class="row-main">
+            <h4>B.Sc. Computer Science and Engineering</h4>
+            <p>Independent University, Bangladesh</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="block contact">
+      <h2>Contact</h2>
+      <p class="intro">The fastest way to reach me is email.</p>
+      <dl class="spec-list">
+        <div><dt>Email</dt><dd><a href="mailto:jubayerhossen.edu@gmail.com">jubayerhossen.edu@gmail.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jubayer-hossen-7612881a6/" target="_blank" rel="noopener">jubayer-hossen</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Jubayer-Hossen" target="_blank" rel="noopener">Jubayer-Hossen</a></dd></div>
+        <div><dt>Location</dt><dd>Duisburg, Germany</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="sheet-foot">
+    <span>&copy; 2026 Jubayer Hossen</span>
+    <a href="terminal/">Prefer a terminal? Try the old version</a>
+  </footer>
 </body>
 </html>

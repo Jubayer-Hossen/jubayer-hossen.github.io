@@ -1,0 +1,222 @@
+body {
+    background: #181b21;
+    color: #d1d5db;
+    font-family: "Fira Mono", "Consolas", monospace;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100vw;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#terminal {
+    margin: 32px;
+}
+
+#terminal {
+    width: 100vw;
+    min-height: 100vh;
+    height: 100vh;
+    margin: 0;
+    padding: 32px;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-word;
+    display: flex;
+    flex-direction: column;
+}
+
+#ascii-art {
+    color: #7dd3fc;
+    font-family: 'Fira Mono', 'Consolas', monospace;
+    font-size: 13px;
+    margin-bottom: 8px;
+    text-align: left;
+    line-height: 1.1;
+    user-select: none;
+    white-space: pre;
+}
+
+#welcome-message {
+    color: #a3e635;
+    font-size: 1.1em;
+    text-align: left;
+    margin-bottom: 18px;
+    font-family: inherit;
+    margin-left: 2px;
+}
+
+#terminal-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 1em;
+    margin-bottom: 0.5em;
+    font-family: inherit;
+    padding-bottom: 8px;
+    text-align: left;
+    display: block;
+}
+
+#terminal-content {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+#terminal-content::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.terminal-line {
+    margin: 0 0 0.5em 0;
+    color: #d1d5db;
+    font-family: inherit;
+}
+
+#input-line {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    font-family: inherit;
+    font-size: 1em;
+    background: #181b21;
+    border-radius: 4px;
+    padding: 0;
+    box-shadow: 0 0 0 #0004;
+    min-height: 32px;
+    text-align: left;
+}
+
+.prompt {
+    color: #7dd3fc;
+    margin-right: 6px;
+    font-weight: bold;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+#command-input {
+    background: transparent;
+    border: none;
+    color: #d1d5db;
+    font: inherit;
+    outline: none;
+    flex: 1;
+    min-width: 0;
+    font-size: 1em;
+    caret-color: #a3e635;
+}
+
+#command-input::placeholder {
+    color: #444b55;
+    opacity: 1;
+}
+
+#command-input:focus {
+    outline: none;
+}
+
+#input-line .blinking-cursor {
+    display: inline-block;
+    width: 10px;
+    background: none;
+    color: #a3e635;
+    animation: blink 1s steps(1) infinite;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+#input-line {
+    display: flex;
+        font-size: 1em;
+        margin-bottom: 0.5em;
+        font-family: inherit;
+        padding-bottom: 8px;
+        max-height: 300px;
+        overflow-y: auto;
+    align-items: center;
+    margin-top: 12px;
+    #input-line {
+        display: flex;
+        align-items: center;
+        margin-top: 12px;
+        font-family: inherit;
+        font-size: 1em;
+        background: #181b21;
+        border-radius: 4px;
+        padding: 6px 10px;
+        box-shadow: 0 1px 0 #0004;
+        min-height: 32px;
+    }
+    font-weight: bold;
+}
+
+#command-input {
+    background: transparent;
+        font-family: inherit;
+    border: none;
+    color: #d1d5db;
+    #command-input {
+        background: transparent;
+        border: none;
+        color: #d1d5db;
+        font: inherit;
+        outline: none;
+        width: 100%;
+        font-size: 1em;
+        caret-color: #a3e635;
+    }
+
+    #command-input::placeholder {
+        color: #444b55;
+        opacity: 1;
+    }
+
+    #command-input:focus {
+        outline: none;
+    }
+
+    #input-line .blinking-cursor {
+        display: inline-block;
+        width: 10px;
+        background: none;
+        color: #a3e635;
+        animation: blink 1s steps(1) infinite;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+
+    @keyframes blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+    }
+}
+
+::-webkit-scrollbar-thumb {
+    background: #353b45;
+    border-radius: 4px;
+}
+
+/* Ensure links inside the terminal match the surrounding text color */
+#terminal-content a,
+#terminal-content a:link,
+#terminal-content a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+#terminal-content a:hover,
+#terminal-content a:focus {
+    text-decoration: underline;
+}
