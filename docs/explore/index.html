@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore | Jubayer Hossen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a href="../">Back to main page</a>
+    <span class="hint" id="hint">Walk with the arrow keys or WASD, or click where you want to go. Press E to look at things.</span>
+  </header>
+
+  <main>
+    <canvas id="game" aria-label="A pixel-art room you can walk around in. Everything in it is also on the main page."></canvas>
+    <p id="prompt" class="prompt" aria-live="polite"></p>
+    <noscript>This page needs JavaScript. Everything about me is also on the <a href="../">main page</a>.</noscript>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <form method="dialog" class="panel-close">
+      <button aria-label="Close">Close</button>
+    </form>
+    <h2 id="panel-title"></h2>
+    <div id="panel-body"></div>
+  </dialog>
+
+  <footer class="credit">
+    Art: <a href="https://limezu.itch.io/moderninteriors" target="_blank" rel="noopener">Modern Interiors by LimeZu</a>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

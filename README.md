@@ -11,7 +11,9 @@ This repository hosts a small static website (HTML, CSS, JS) inside the `docs/` 
 - `docs/index.html` — main portfolio page (site entry point)
 - `docs/style.css` — site styles
 - `docs/cv.pdf` — CV linked from the page (web version, no street address or phone)
-- `LICENSE.txt` — repository license
+- `docs/explore/` — interactive pixel-art room you can walk around in (work in progress)
+- `tools/build_explore_assets.py` — cuts the sprites used by `docs/explore/` out of the LimeZu pack
+- `LICENSE.txt` — repository license (covers the code; the art in `docs/explore/assets/` is by LimeZu, see below)
 
 ## How to preview locally
 
@@ -41,6 +43,10 @@ This repository contains the built site only. If you plan to add source tooling 
 3. Open a pull request with a brief description of changes.
 
 If you update the site, ensure `docs/index.html` still works when opened directly or served from a simple HTTP server.
+
+## Art credits
+
+The sprites in `docs/explore/assets/` are from [Modern Interiors by LimeZu](https://limezu.itch.io/moderninteriors). They are used in this site under the pack's license and may not be redistributed or reused from this repository.
 
 ## License
 
