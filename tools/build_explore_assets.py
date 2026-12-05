@@ -26,7 +26,6 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 ROOM = PACK / "1_Interiors/16x16/Room_Builder_subfiles"
 SINGLES = PACK / "1_Interiors/16x16/Theme_Sorter_Singles"
-CHARS = PACK / "2_Characters/Character_Generator/0_Premade_Characters/16x16"
 
 # ---- floor, wall and border tiles: (name, sheet, column, row) in tile units ----
 TILES = [
@@ -67,8 +66,26 @@ OBJECTS = [
     ("floor_lamp", "2_Living_Room_Singles/Living_Room_Singles_87.png"),
 ]
 
-# ---- player: idle (row 1) and walk (row 2) animations, 6 frames x 4 directions ----
-PLAYER_FILE = "Premade_Character_03.png"
+# ---- player: built from the pack's character generator layers ----
+# Layers are stacked body, eyes, outfit, hair (the order LimeZu's generator uses).
+# The recolor maps swap the pack's colours for mine: black hair, black T-shirt and
+# pants, light brown skin. Keys are colours in the original file, values the new ones.
+CHARACTER = {
+    "body": ("Bodies/16x16/Body_07.png", {
+        "#f0ae80": "#d49a74", "#e6976d": "#c3845f", "#f5c796": "#e0b088", "#cb794d": "#a96845",
+    }),
+    "eyes": ("Eyes/16x16/Eyes_01.png", {}),
+    "outfit": ("Outfits/16x16/Outfit_01_01.png", {
+        "#9f74a8": "#45454a", "#805e8e": "#3d3d42",  # shirt (the stripes become plain)
+        "#687253": "#33333b", "#5d6043": "#2b2b32",  # pants
+        "#46465e": "#25252b", "#3a3a50": "#1c1c21",  # outlines of the clothes
+    }),
+    "hair": ("Hairstyles/16x16/Hairstyle_15_07.png", {
+        "#647e99": "#66666f", "#566279": "#4b4b53", "#535662": "#3f3f46",
+        "#46465e": "#2a2a30", "#3a3a50": "#1e1e23",
+    }),
+}
+GENERATOR = PACK / "2_Characters/Character_Generator"
 
 
 def find(folder: Path, name: str) -> Path:
@@ -119,7 +136,27 @@ objects = {n: load_object(f) for n, f in OBJECTS}
 obj_sheet, obj_rects = pack(objects, 160)
 obj_sheet.save(OUT / "objects.png", optimize=True)
 
-Image.open(CHARS / PLAYER_FILE).convert("RGBA").crop((0, 32, 24 * T, 96)).save(OUT / "player.png", optimize=True)
+def hex_rgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def recolor(im, mapping):
+    mapping = {hex_rgb(a): hex_rgb(b) for a, b in mapping.items()}
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a and (r, g, b) in mapping:
+                px[x, y] = (*mapping[(r, g, b)], a)
+    return im
+
+
+layers = [recolor(Image.open(GENERATOR / f).convert("RGBA"), m) for f, m in CHARACTER.values()]
+player = Image.new("RGBA", layers[0].size)
+for layer in layers:
+    player.alpha_composite(layer.crop((0, 0) + player.size))
+# keep idle (row 1) and walk (row 2): 6 frames x 4 directions, each frame 16x32
+player.crop((0, 32, 24 * T, 96)).save(OUT / "player.png", optimize=True)
 
 def js_block(rects):
     return "\n".join(f"    {json.dumps(n)}: {list(r)}," for n, r in rects.items())
